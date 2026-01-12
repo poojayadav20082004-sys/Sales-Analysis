@@ -1,0 +1,158 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Evaluation Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Machine Learning Model Evaluation</h1>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>MSE</th>
+            <th>R² Score</th>
+        </tr>
+        {% for model, metrics in results.items() %}
+        <tr>
+            <td>{{ model }}</td>
+            <td>{{ "%.4f"|format(metrics['MSE']) }}</td>
+            <td>{{ "%.4f"|format(metrics['R2']) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Model Evaluation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5fb;
+    }
+
+    .header {
+      background-color: #4B0082;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #4B0082;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #4B0082;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #360061;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Model Evaluation</div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>What is Model Evaluation?</h2>
+      <p>
+        Model evaluation is the process of assessing how well a machine learning model performs on unseen data. It helps in determining if the model is accurate, reliable, and generalizes well to real-world scenarios.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Common Metrics for Sales Prediction</h2>
+      <ul>
+        <li><strong>Mean Absolute Error (MAE):</strong> Average of absolute prediction errors</li>
+        <li><strong>Mean Squared Error (MSE):</strong> Average of squared prediction errors</li>
+        <li><strong>Root Mean Squared Error (RMSE):</strong> Square root of MSE, penalizes large errors</li>
+        <li><strong>R² Score:</strong> Measures how well the model explains variability in data</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Model Comparison</h2>
+      <p>
+        It's common to evaluate multiple models like Linear Regression, Random Forest, or XGBoost and compare their evaluation scores on a validation dataset.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Evaluation Results</h2>
+      <table>
+        <tr>
+          <th>Model</th>
+          <th>MSE</th>
+          <th>R² Score</th>
+        </tr>
+        {% for model, metrics in results.items() %}
+        <tr>
+          <td>{{ model }}</td>
+          <td>{{ "%.4f"|format(metrics['MSE']) }}</td>
+          <td>{{ "%.4f"|format(metrics['R2']) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+        <button ><a href="{{ url_for('dashboard') }}" class="card">← Back to Home</a></button>
+  </div>
+
+</body>
+</html>
+

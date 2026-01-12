@@ -1,0 +1,125 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Data Visualization</title>
+</head>
+<body>
+    <h2>Scatter Plots</h2>
+    <img src="{{ url_for('static', filename='plots/scatter.png') }}" width="100%">
+
+    <h2>Histograms</h2>
+    <img src="{{ url_for('static', filename='plots/hist.png') }}" width="100%">
+
+    <h2>Box Plots</h2>
+    <img src="{{ url_for('static', filename='plots/box.png') }}" width="100%">
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales Data Visualization</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5fb;
+    }
+
+    .header {
+      background-color: #4B0082;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #4B0082;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #4B0082;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #360061;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Sales Data Visualization</div>
+
+  <div class="container">
+
+    <!-- Explanation Section -->
+    <div class="card">
+      <h2>What is Data Visualization?</h2>
+      <p>
+        Data visualization is the graphical representation of information and data using visual elements like charts, graphs, and maps. 
+        It helps in identifying patterns, trends, and outliers in data to support decision-making and insights.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Common Visualizations</h2>
+      <ul>
+        <li>Histograms for distribution analysis</li>
+        <li>Bar plots for category comparisons</li>
+        <li>Line charts for trend analysis</li>
+        <li>Box plots for statistical summaries</li>
+        <li>Heatmaps for correlation analysis</li>
+      </ul>
+    </div>
+
+    <!-- Jinja2 Rendered Visualization Section -->
+    <div class="card">
+      <h2>Sales Data Visualizations</h2>
+
+      <h3>Scatter Plots</h3>
+      <img src="{{ url_for('static', filename='plots/scatter.png') }}" alt="Scatter Plot">
+
+      <h3>Histograms</h3>
+      <img src="{{ url_for('static', filename='plots/hist.png') }}" alt="Histogram">
+
+      <h3>Box Plots</h3>
+      <img src="{{ url_for('static', filename='plots/box.png') }}" alt="Box Plot">
+    </div>
+
+          <button ><a href="{{ url_for('dashboard') }}" class="card">← Back to Home</a></button>
+
+
+  </div>
+
+</body>
+</html>

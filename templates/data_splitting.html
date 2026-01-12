@@ -1,0 +1,132 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Data Splitting Results</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+    <style>
+        body { padding: 20px; }
+        h3 { margin-top: 30px; }
+        table { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Data Splitting Results</h1>
+    <hr>
+    <div>
+        {{ result_html | safe }}
+    </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Splitting</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f5f5fb;
+        }
+
+        .header {
+            background-color: #4B0082;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #4B0082;
+        }
+
+        h3 {
+            color: #360061;
+            margin-top: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4B0082;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #360061;
+        }
+
+        table {
+            margin-top: 20px;
+        }
+
+        hr {
+            border-top: 2px solid #4B0082;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Data Splitting</div>
+
+    <div class="container">
+        <!-- Introductory Section -->
+        <div class="card">
+            <h2>What is Data Splitting?</h2>
+            <p>
+                Data splitting is the process of dividing a dataset into subsets for training and testing machine learning models.
+                This ensures that the model can be evaluated on unseen data and helps in preventing overfitting.
+            </p>
+        </div>
+
+        <!-- Steps Section -->
+        <div class="card">
+            <h2>Steps Involved</h2>
+            <p>Common steps include:</p>
+            <ul>
+                <li>Splitting the dataset into training and test sets (e.g., 80/20 or 70/30)</li>
+                <li>Optionally creating a validation set (e.g., 60/20/20)</li>
+                <li>Using techniques like stratified sampling for classification problems</li>
+                <li>Ensuring random state or seed for reproducibility</li>
+            </ul>
+        </div>
+
+        <!-- Dynamic Data Results -->
+        <div class="card">
+            <h2>Data Splitting Results</h2>
+            <hr>
+            <div>
+                {{ result_html | safe }}
+            </div>
+        </div>
+
+        <!-- Back Button -->
+               <button ><a href="{{ url_for('dashboard') }}" class="card">← Back to Home</a></button>
+
+    </div>
+
+</body>
+</html>

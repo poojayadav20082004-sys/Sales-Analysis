@@ -1,0 +1,203 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Training Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1, h2 { color: #333; }
+        table { border-collapse: collapse; width: 90%; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        img { max-width: 700px; margin-bottom: 30px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <h1>Model Training Results</h1>
+
+    <h2>Evaluation Metrics</h2>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Mean Squared Error</th>
+            <th>R² Score</th>
+        </tr>
+        <tr>
+            <td>Linear Regression</td>
+            <td>{{ metrics["Linear Regression"]["MSE"] }}</td>
+            <td>{{ metrics["Linear Regression"]["R2"] }}</td>
+        </tr>
+        <tr>
+            <td>Random Forest</td>
+            <td>{{ metrics["Random Forest"]["MSE"] }}</td>
+            <td>{{ metrics["Random Forest"]["R2"] }}</td>
+        </tr>
+    </table>
+
+    <h2>Sample of Cleaned Data</h2>
+    {{ table_html | safe }}
+
+    <h2>Prediction Visualizations</h2>
+    <h3>Linear Regression</h3>
+    <img src="{{ linear_plot }}" alt="Linear Regression Plot">
+
+    <h3>Random Forest</h3>
+    <img src="{{ rf_plot }}" alt="Random Forest Plot">
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Model Training</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5fb;
+    }
+
+    .header {
+      background-color: #4B0082;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #4B0082;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #4B0082;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #360061;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Model Training</div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>What is Model Training?</h2>
+      <p>
+        Model training is the process where a machine learning algorithm learns from the training dataset by identifying patterns and relationships in the input features to predict the target variable — in this case, sales.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Steps in Model Training</h2>
+      <ul>
+        <li>Selecting the appropriate machine learning algorithm (e.g., Linear Regression, Random Forest, XGBoost)</li>
+        <li>Feeding the training data into the model</li>
+        <li>Model learns from the input-output mapping</li>
+        <li>Hyperparameter tuning for better accuracy</li>
+        <li>Evaluating with validation data</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Best Practices</h2>
+      <ul>
+        <li>Ensure data is preprocessed and clean</li>
+        <li>Use cross-validation to avoid overfitting</li>
+        <li>Track model performance metrics</li>
+        <li>Save trained models for deployment</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Evaluation Metrics</h2>
+      <table>
+        <tr>
+          <th>Model</th>
+          <th>Mean Squared Error</th>
+          <th>R² Score</th>
+        </tr>
+        <tr>
+          <td>Linear Regression</td>
+          <td>{{ metrics["Linear Regression"]["MSE"] }}</td>
+          <td>{{ metrics["Linear Regression"]["R2"] }}</td>
+        </tr>
+        <tr>
+          <td>Random Forest</td>
+          <td>{{ metrics["Random Forest"]["MSE"] }}</td>
+          <td>{{ metrics["Random Forest"]["R2"] }}</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Sample of Cleaned Data</h2>
+      {{ table_html | safe }}
+    </div>
+
+    <div class="card">
+      <h2>Prediction Visualizations</h2>
+
+      <h3 style="color:#4B0082;">Linear Regression</h3>
+      <img src="{{ linear_plot }}" alt="Linear Regression Plot">
+
+      <h3 style="color:#4B0082; margin-top: 30px;">Random Forest</h3>
+      <img src="{{ rf_plot }}" alt="Random Forest Plot">
+    </div>
+    <button ><a href="{{ url_for('dashboard') }}" class="card">← Back to Home</a></button>
+  </div>
+
+</body>
+</html>

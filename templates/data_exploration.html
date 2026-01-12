@@ -1,0 +1,167 @@
+<!-- templates/data_exploration.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Exploration</title>
+</head>
+<body>
+    <h1>Data Exploration Results</h1>
+
+    <h2>Shape of Cleaned Data</h2>
+    <p>{{ shape }}</p>
+
+    <h2>Data Types</h2>
+    <ul>
+        {% for col, dtype in dtypes.items() %}
+            <li>{{ col }}: {{ dtype }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Missing Values</h2>
+    <ul>
+        {% for col, count in missing.items() %}
+            <li>{{ col }}: {{ count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Visualizations</h2>
+    <h3>Histograms</h3>
+    <img src="{{ url_for('static', filename='histograms.png') }}" width="90%">
+
+    <h3>Scatter Plots</h3>
+    <img src="{{ url_for('static', filename='scatterplots.png') }}" width="90%">
+
+    <h3>Bar Plots</h3>
+    <img src="{{ url_for('static', filename='barplots.png') }}" width="90%">
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Exploration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f3fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4b0082;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #4b0082;
+        }
+
+        h3 {
+            color: #360062;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #4b0082;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #360062;
+        }
+
+        img {
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Data Exploration
+    </header>
+
+    <div class="container">
+        <!-- Introductory Section -->
+        <div class="card">
+            <h2>What is Data Exploration?</h2>
+            <p>
+                Data exploration is the process of analyzing and visualizing data to understand its structure, patterns, and relationships. 
+                It helps identify trends, spot anomalies, and generate hypotheses for further analysis.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Steps Involved</h2>
+            <p>Common steps include:</p>
+            <ul>
+                <li>Summarizing statistics (mean, median, mode)</li>
+                <li>Visualizing data distributions</li>
+                <li>Identifying patterns and correlations</li>
+                <li>Detecting outliers</li>
+                <li>Understanding variable relationships</li>
+            </ul>
+        </div>
+
+        <!-- Data Exploration Results (Jinja2 Template) -->
+        <div class="card">
+            <h2>Data Exploration Results</h2>
+
+            <h3>Shape of Cleaned Data</h3>
+            <p>{{ shape }}</p>
+
+            <h3>Data Types</h3>
+            <ul>
+                {% for col, dtype in dtypes.items() %}
+                    <li>{{ col }}: {{ dtype }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Missing Values</h3>
+            <ul>
+                {% for col, count in missing.items() %}
+                    <li>{{ col }}: {{ count }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Visualizations</h3>
+
+            <h4>Histograms</h4>
+            <img src="{{ url_for('static', filename='histograms.png') }}" width="90%">
+
+            <h4>Scatter Plots</h4>
+            <img src="{{ url_for('static', filename='scatterplots.png') }}" width="90%">
+
+            <h4>Bar Plots</h4>
+            <img src="{{ url_for('static', filename='barplots.png') }}" width="90%">
+        </div>
+
+        <button ><a href="{{ url_for('dashboard') }}" class="card">← Back to Home</a></button>
+    </div>
+</body>
+</html>

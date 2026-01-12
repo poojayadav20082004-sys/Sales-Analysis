@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Analysis Workflow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+       background: url("{{ url_for('static', filename='images/qqqqq.avif') }}") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      color: #ffffff;
+      text-shadow: 1px 1px 3px #000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: rgba(15, 23, 42, 0.9); /* dark navy */
+      color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 14px;
+      font-size: 1.1em;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s, background-color 0.25s;
+    }
+
+    .card:hover {
+      background-color: rgba(30, 41, 59, 1);
+      transform: translateY(-5px);
+    }
+
+    .highlight-card {
+      background-color: #1d4ed8;
+      color: #fff;
+      border: 2px solid #60a5fa;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
+    }
+
+    .highlight-card:hover {
+      background-color: #2563eb;
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .single-product-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .single-product-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(to right, #5f2c82, #49a09d);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sales Analysis Workflow</h1>
+    <div class="grid">
+      <a href="{{ url_for('data_cleaning') }}" class="card">Data Cleaning</a>
+      <a href="{{ url_for('data_exploration') }}" class="card">Data Exploration</a>
+      <a href="{{ url_for('data_visualization') }}" class="card">Data Visualization</a>
+      <a href="{{ url_for('feature_engineering') }}" class="card">Feature Engineering</a>
+      <a href="{{ url_for('data_splitting') }}" class="card">Data Splitting</a>
+      <a href="{{ url_for('model_training') }}" class="card">Model Training</a>
+      <a href="{{ url_for('model_evaluation') }}" class="card">Model Evaluation</a>
+    </div>
+  </div>
+
+  <!-- Single Product Floating Button -->
+  <a href="{{ url_for('single_product_dashboard') }}" class="single-product-btn">🔍 Single Product</a>
+</body>
+</html>

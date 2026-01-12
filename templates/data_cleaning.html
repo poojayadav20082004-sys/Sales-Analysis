@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Data Cleaning</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f9;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #4b0082;
+      color: #fff;
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 2em;
+    }
+
+    main {
+      padding: 40px;
+      flex-grow: 1;
+    }
+
+    section {
+      background-color: #ffffff;
+      padding: 30px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2, h3 {
+      color: #4b0082;
+      margin-bottom: 15px;
+    }
+
+    p, li {
+      font-size: 16px;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #4b0082;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .back-button:hover {
+      background-color: #3a006b;
+    }
+
+    .data-section h3 {
+      margin-top: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+
+    table th {
+      background-color: #f0f0ff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Data Cleaning
+  </header>
+
+  <main>
+    <section>
+      <h2>What is Data Cleaning?</h2>
+      <p>Data cleaning involves identifying and correcting (or removing) inaccurate records from a dataset. This includes handling missing values, removing duplicates, fixing formatting issues, and ensuring data consistency.</p>
+    </section>
+
+    <section>
+      <h2>Steps Involved</h2>
+      <p>Common steps include:</p>
+      <ul>
+        <li>Handling missing data</li>
+        <li>Correcting data types</li>
+        <li>Removing duplicates</li>
+        <li>Normalizing values</li>
+      </ul>
+    </section>
+
+    <section class="data-section">
+      <h2>Data Cleaning Results</h2>
+
+      <h3>Dataset Shape:</h3>
+      <p>{{ shape_info }}</p>
+
+      <h3>Missing Values Before Cleaning:</h3>
+      <div class="table-responsive">
+        {{ missing_before | safe }}
+      </div>
+
+      <h3>Missing Values After Cleaning:</h3>
+      <div class="table-responsive">
+        {{ missing_after | safe }}
+      </div>
+
+      <h3>Data Types:</h3>
+      <div class="table-responsive">
+        {{ dtypes | safe }}
+      </div>
+
+      <h3>Top 5 Rows (Cleaned Data):</h3>
+      <div class="table-responsive">
+        {{ cleaned_head | safe }}
+      </div>
+    </section>
+
+    <a href="{{ url_for('dashboard') }}" class="btn back-button">← Back to Home</a>
+  </main>
+
+</body>
+</html>

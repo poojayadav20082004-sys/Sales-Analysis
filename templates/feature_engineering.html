@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feature Engineering Output</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5fb;
+    }
+
+    .header {
+      background-color: #4B0082;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #4B0082;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #4B0082;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #360061;
+    }
+
+    .img-fluid {
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    /* Align numeric columns to the right */
+    table td:nth-child(2),
+    table td:nth-child(3),
+    table td:nth-child(4),
+    table th:nth-child(2),
+    table th:nth-child(3),
+    table th:nth-child(4) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">Feature Engineering</div>
+
+  <div class="container">
+
+    <!-- Informational Section -->
+    <div class="card">
+      <h2>What is Feature Engineering?</h2>
+      <p>
+        Feature engineering is the process of selecting, modifying, and creating new input variables (features) from raw data to improve the performance of machine learning models.
+        It's a critical step that can significantly influence model accuracy.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Steps Involved</h2>
+      <p>In a sales analysis project, feature engineering may include:</p>
+      <ul>
+        <li>Creating new time-based features (e.g., day of week, month, season)</li>
+        <li>Encoding categorical variables (e.g., region, product type)</li>
+        <li>Aggregating sales data by customer, product, or store</li>
+        <li>Calculating lag features and moving averages</li>
+        <li>Generating interaction features (e.g., price × discount)</li>
+        <li>Scaling and transforming features for model compatibility</li>
+      </ul>
+    </div>
+
+    <!-- Dynamic Output Section -->
+    <div class="card">
+      <h2>Cleaned Sales Data (Top 20 Rows with Sales Growth Rate, Month, Quarter)</h2>
+      <div>
+        {{ table | safe }}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Missing Values Plot (Before Cleaning)</h2>
+      <img src="{{ url_for('static', filename='missing_values_plot.png') }}" alt="Missing Values Plot" class="img-fluid">
+    </div>
+
+    <div class="card">
+      <h2>Sales Growth Rate Distribution by Product</h2>
+      <img src="{{ url_for('static', filename='sales_growth_rate_plot.png') }}" alt="Sales Growth Rate Plot" class="img-fluid">
+    </div>
+
+    <div class="card text-center">
+      <a href="{{ url_for('dashboard') }}" class="btn">← Back to Home</a>
+    </div>
+
+  </div>
+</body>
+</html>
